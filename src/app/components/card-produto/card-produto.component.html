@@ -2,5 +2,5 @@
     <img [src]="produtoRecebido.image" [alt]="produtoRecebido.title" width="100">
     <h3>{{ produtoRecebido.title }}</h3>
     <p [style.color]="'green'">R$ {{ produtoRecebido.price }}</p>
-    <button>Adicionar ao Carrinho</button>
+    <button (click)="clicouComprar()">Adicionar ao Carrinho</button>
 </div>

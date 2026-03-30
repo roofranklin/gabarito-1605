@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-card-produto',
@@ -9,4 +9,9 @@ import { Component, Input } from '@angular/core';
 export class CardProdutoComponent {
   // Recebe o dado de fora. Exclamação significa "confia, vai chegar".
   @Input() produtoRecebido!: any;
+  @Output() adicionar = new EventEmitter<any>();
+
+  clicouComprar() {
+    this.adicionar.emit(this.produtoRecebido);
+  }
 }
