@@ -1,3 +1,6 @@
 <header>
-    <h1>Meu Cabeçalho</h1>
+    <h1>Minha Loja</h1>
+    <p *ngIf="cartService.obterQuantidade() > 0">
+        Carrinho: {{ cartService.obterQuantidade() }} itens
+    </p>
 </header>

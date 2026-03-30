@@ -1,3 +1,4 @@
+import { CartService } from '../../services/cart.service';
 import { Component, inject } from '@angular/core';
 import { CardProdutoComponent } from '../card-produto/card-produto.component';
 import { ProductService } from '../../services/product.service';
@@ -12,5 +13,11 @@ import { ProductService } from '../../services/product.service';
 export class ListaProdutosComponent {
   // Injeção de Dependência Moderna
   productService = inject(ProductService);
+  cartService = inject(CartService);
   produtos = this.productService.getProducts();
+
+  receberProduto(produto: any) {
+    console.log("Produto adicionado:", produto.title);
+    this.cartService.adicionar(produto);
+  }
 }

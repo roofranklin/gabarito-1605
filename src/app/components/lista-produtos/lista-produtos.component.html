@@ -1,6 +1,6 @@
 <h2 [style]="'text-align:center'">Nossa Vitrine</h2>
 <div class="product-list-container">
     @for (prod of produtos; track prod.id) {
-        <app-card-produto [produtoRecebido]="prod"></app-card-produto>
+        <app-card-produto [produtoRecebido]="prod" (adicionar)="receberProduto($event)"></app-card-produto>
     }
 </div>
