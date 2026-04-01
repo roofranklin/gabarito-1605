@@ -1,8 +1,10 @@
+import { TruncatePipe } from '../../pipes/truncate.pipe';
+import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-card-produto',
-  imports: [],
+  imports: [CommonModule, TruncatePipe],
   templateUrl: './card-produto.component.html',
   styleUrl: './card-produto.component.css'
 })
