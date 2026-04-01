@@ -1,10 +1,12 @@
+import { DiscountPipe } from '../../pipes/discount.pipe';
 import { TruncatePipe } from '../../pipes/truncate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-card-produto',
-  imports: [CommonModule, TruncatePipe],
+  standalone: true,
+  imports: [CommonModule, TruncatePipe, DiscountPipe],
   templateUrl: './card-produto.component.html',
   styleUrl: './card-produto.component.css'
 })
