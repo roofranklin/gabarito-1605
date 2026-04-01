@@ -1,6 +1,6 @@
 <div class="product-card">
     <img [src]="produtoRecebido.image" [alt]="produtoRecebido.title" width="100">
-    <h3>{{ produtoRecebido.title }}</h3>
-    <p [style.color]="'green'">R$ {{ produtoRecebido.price }}</p>
+    <h3 [title]="produtoRecebido.title">{{ produtoRecebido.title | truncate:15 }}</h3>
+    <p [style.color]="'green'">{{ produtoRecebido.price| currency:'BRL' }}</p>
     <button (click)="clicouComprar()">Adicionar ao Carrinho</button>
 </div>
