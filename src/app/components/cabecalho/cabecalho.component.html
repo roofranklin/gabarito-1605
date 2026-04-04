@@ -1,6 +1,11 @@
-<header>
-    <h1>Minha Loja</h1>
-    <p *ngIf="cartService.obterQuantidade() > 0">
-        Carrinho: {{ cartService.obterQuantidade() }} itens
-    </p>
-</header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">FakeStore</a>
+
+    <div class="d-flex align-items-center">
+      <span class="badge bg-success fs-6">
+        🛒 Carrinho: {{ cartService.obterQuantidade() }}
+      </span>
+    </div>
+  </div>
+</nav>
