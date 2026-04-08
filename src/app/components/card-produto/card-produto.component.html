@@ -3,9 +3,13 @@
     <div class="card-body">
         <h5 class="card-title" [title]="produtoRecebido.title">{{ produtoRecebido.title | truncate:15 }}</h5>
         @if (produtoRecebido.price > 100) {
-        <p>Preço com 15% de desconto: <strong>{{ produtoRecebido.price | discount:15 | currency:'BRL' }}</strong></p>
+        <p>
+            De <span class="text-decoration-line-through">{{ produtoRecebido.price | currency:'BRL' }}</span> por: 
+            <strong [style.color]="'green'">{{ produtoRecebido.price | discount:15 | currency:'BRL' }}</strong>
+        </p>
+        } @else {
+            <p>{{ produtoRecebido.price| currency:'BRL' }}</p>
         }
-        <p [style.color]="'green'">{{ produtoRecebido.price| currency:'BRL' }}</p>
         <button class="btn btn-primary w-100" (click)="clicouComprar()">Adicionar ao Carrinho</button>
     </div>
 </div>

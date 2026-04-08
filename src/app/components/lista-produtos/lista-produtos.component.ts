@@ -17,9 +17,14 @@ export class ListaProdutosComponent implements OnInit {
   produtos: any[] = [];
 
   ngOnInit() {
-    console.log('O componente ProductList nasceu!');
-    // Simulamos que fomos buscar na internet
-    this.produtos = this.productService.getProducts();
+    console.log('Pedindo produtos para a API...');
+
+    // Precisamos nos INSCREVER no Observable para a requisição acontecer
+    this.productService.getProducts().subscribe((dadosDaApi: any[]) => {
+      console.log('Os dados chegaram!', dadosDaApi);
+      // Pegamos a resposta da API e guardamos na nossa variável
+      this.produtos = dadosDaApi;
+    });
   }
 
   receberProduto(produto: any) {
