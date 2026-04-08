@@ -15,15 +15,23 @@ export class ListaProdutosComponent implements OnInit {
   productService = inject(ProductService);
   cartService = inject(CartService);
   produtos: any[] = [];
+  carregando = true;
 
   ngOnInit() {
     console.log('Pedindo produtos para a API...');
 
     // Precisamos nos INSCREVER no Observable para a requisição acontecer
-    this.productService.getProducts().subscribe((dadosDaApi: any[]) => {
-      console.log('Os dados chegaram!', dadosDaApi);
-      // Pegamos a resposta da API e guardamos na nossa variável
-      this.produtos = dadosDaApi;
+    this.productService.getProducts().subscribe({
+      next: (dadosDaApi: any[]) => {
+        console.log('Os dados chegaram!', dadosDaApi);
+        this.produtos = dadosDaApi;
+        this.carregando = false; // Desliga o carregamento quando chegar!
+      },
+      error: (erro: any) => {
+        console.error('Ops, deu ruim:', erro);
+        this.carregando = false; // Desliga mesmo se der erro, pra não travar a tela
+        alert('Erro ao buscar produtos!');
+      }
     });
   }
 
