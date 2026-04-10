@@ -8,7 +8,7 @@ export class ProductService {
   http = inject(HttpClient);
 
   // A URL oficial da API que vamos consumir
-  apiUrl = 'https://fakestoreapi.com/products';
+  apiUrl = 'https://dummyjson.com/products';
 
   getProducts(): any {
     // Faz um pedido do tipo GET e retorna o Observable

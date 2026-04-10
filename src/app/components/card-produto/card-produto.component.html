@@ -1,5 +1,5 @@
 <div class="card h-100">
-    <img class="card-img-top" [src]="produtoRecebido.image" [alt]="produtoRecebido.title">
+    <img class="card-img-top" [src]="produtoRecebido.thumbnail" [alt]="produtoRecebido.title">
     <div class="card-body">
         <h5 class="card-title" [title]="produtoRecebido.title">{{ produtoRecebido.title | truncate:15 }}</h5>
         @if (produtoRecebido.price > 100) {
