@@ -4,7 +4,7 @@
 
     <div class="d-flex align-items-center">
       <span class="badge bg-success fs-6">
-        🛒 Carrinho: {{ cartService.obterQuantidade() }}
+        🛒 Carrinho: {{ (carrinho$ | async)?.length }}
       </span>
     </div>
   </div>
