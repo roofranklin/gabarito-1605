@@ -22,9 +22,9 @@ export class ListaProdutosComponent implements OnInit {
 
     // Precisamos nos INSCREVER no Observable para a requisição acontecer
     this.productService.getProducts().subscribe({
-      next: (dadosDaApi: any[]) => {
+      next: (dadosDaApi: any) => {
         console.log('Os dados chegaram!', dadosDaApi);
-        this.produtos = dadosDaApi;
+        this.produtos = dadosDaApi.products;
         this.carregando = false; // Desliga o carregamento quando chegar!
       },
       error: (erro: any) => {
