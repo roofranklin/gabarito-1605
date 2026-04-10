@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { CartService } from '../../services/cart.service';
+import { Store } from '@ngrx/store';
+import { CartState } from '../../store/cart.actions';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,5 +10,8 @@ import { CommonModule } from '@angular/common';
   styleUrl: './cabecalho.component.css'
 })
 export class CabecalhoComponent {
-  cartService = inject(CartService);
+  private store = inject(Store<{ cart: CartState }>);
+
+  // store.select retorna um Observable!
+  carrinho$ = this.store.select(state => state.cart.items);
 }
