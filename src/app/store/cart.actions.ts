@@ -15,3 +15,6 @@ export const addToCart = createAction(
   '[Product Card] Add To Cart',
   props<{ product: any }>() // A carga (payload) que a ação carrega
 );
+
+// Ação para esvaziar o carrinho
+export const clearCart = createAction('[Header] Clear Cart');
