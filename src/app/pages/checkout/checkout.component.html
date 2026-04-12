@@ -1,0 +1,31 @@
+<div class="container mt-5">
+  <h2>Dados de Entrega</h2>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="finalizarPedido()">
+
+    <div class="mb-3">
+      <label class="form-label">Nome Completo</label>
+      <input type="text" class="form-control" formControlName="nome">
+
+      @if (checkoutForm.get('nome')?.invalid && checkoutForm.get('nome')?.touched) {
+        <small class="text-danger">Nome é obrigatório (mínimo 3 letras).</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">E-mail</label>
+      <input type="email" class="form-control" formControlName="email">
+
+      @if (checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched) {
+        <small class="text-danger">Digite um e-mail válido.</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Endereço</label>
+      <input type="text" class="form-control" formControlName="endereco">
+    </div>
+
+    <button type="submit" class="btn btn-success">Confirmar Pedido</button>
+  </form>
+</div>
