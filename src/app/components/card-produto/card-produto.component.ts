@@ -2,13 +2,14 @@ import { DiscountPipe } from '../../pipes/discount.pipe';
 import { TruncatePipe } from '../../pipes/truncate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, Input, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../store/cart.actions';
 
 @Component({
   selector: 'app-card-produto',
   standalone: true,
-  imports: [CommonModule, TruncatePipe, DiscountPipe],
+  imports: [CommonModule, TruncatePipe, DiscountPipe, RouterLink],
   templateUrl: './card-produto.component.html',
   styleUrl: './card-produto.component.css'
 })

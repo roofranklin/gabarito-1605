@@ -1,15 +1,19 @@
 <div class="card h-100">
-    <img class="card-img-top" [src]="produtoRecebido.thumbnail" [alt]="produtoRecebido.title">
+    <a [routerLink]="['/produto', produtoRecebido.id]">
+        <img class="card-img-top" [src]="produtoRecebido.thumbnail" [alt]="produtoRecebido.title">
+    </a>
     <div class="card-body">
-        <h5 class="card-title" [title]="produtoRecebido.title">{{ produtoRecebido.title | truncate:15 }}</h5>
+        <a [routerLink]="['/produto', produtoRecebido.id]" class="text-decoration-none text-dark">
+            <h5 class="card-title" [title]="produtoRecebido.title">{{ produtoRecebido.title | truncate:15 }}</h5>
+        </a>
         @if (produtoRecebido.price > 100) {
         <p>
-            De <span class="text-decoration-line-through">{{ produtoRecebido.price | currency:'BRL' }}</span> por: 
+            De <span class="text-decoration-line-through">{{ produtoRecebido.price | currency:'BRL' }}</span> por:
             <strong [style.color]="'green'">{{ produtoRecebido.price | discount:15 | currency:'BRL' }}</strong>
         </p>
         } @else {
             <p>{{ produtoRecebido.price| currency:'BRL' }}</p>
         }
-        <button class="btn btn-primary w-100" (click)="clicouComprar()">Adicionar ao Carrinho</button>
+        <a [routerLink]="['/produto', produtoRecebido.id]" class="btn btn-outline-info w-100 mb-2">Ver Detalhes</a>
     </div>
 </div>

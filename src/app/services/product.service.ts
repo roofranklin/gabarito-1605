@@ -15,4 +15,9 @@ export class ProductService {
     return this.http.get<any[]>(this.apiUrl);
   }
 
+  getProductById(id: number): any {
+    // Busca um produto específico pelo ID
+    return this.http.get<any>(`${this.apiUrl}/${id}`);
+  }
+
 }
